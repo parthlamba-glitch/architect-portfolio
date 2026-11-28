@@ -1,0 +1,142 @@
+[
+  {
+    "id": "project-01",
+    "slug": "project-title-01",
+    "title": "Project Title 01",
+    "type": "Residential Interior",
+    "category": "RESIDENTIAL",
+    "year": "2026",
+    "descriptions": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    ],
+    "tools": [
+      "autocad",
+      "sketchup",
+      "photoshop"
+    ],
+    "cover": "/images/project-01-cover.jpg",
+    "gallery": [
+      {
+        "image": "/images/project-01-gallery-01.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "image": "/images/project-01-gallery-02.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      }
+    ]
+  },
+  {
+    "id": "project-02",
+    "slug": "project-title-02",
+    "title": "Project Title 02",
+    "type": "Modern Commercial Space",
+    "category": "COMMERCIAL",
+    "year": "2026",
+    "descriptions": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    ],
+    "tools": [
+      "autocad",
+      "sketchup",
+      "photoshop"
+    ],
+    "cover": "/images/project-02-cover.jpg",
+    "gallery": [
+      {
+        "image": "/images/project-02-gallery-01.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "image": "/images/project-02-gallery-02.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      }
+    ]
+  },
+  {
+    "id": "project-03",
+    "slug": "project-title-03",
+    "title": "Project Title 03",
+    "type": "Minimalist Apartment",
+    "category": "RESIDENTIAL",
+    "year": "2026",
+    "descriptions": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    ],
+    "tools": [
+      "autocad",
+      "sketchup",
+      "photoshop"
+    ],
+    "cover": "/images/project-03-cover.jpg",
+    "gallery": [
+      {
+        "image": "/images/project-03-gallery-01.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "image": "/images/project-03-gallery-02.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      }
+    ]
+  },
+  {
+    "id": "project-04",
+    "slug": "project-title-04",
+    "title": "Project Title 04",
+    "type": "Hospitality Design",
+    "category": "HOSPITALITY",
+    "year": "2026",
+    "descriptions": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    ],
+    "tools": [
+      "autocad",
+      "sketchup",
+      "photoshop"
+    ],
+    "cover": "/images/project-04-cover.jpg",
+    "gallery": [
+      {
+        "image": "/images/project-04-gallery-01.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "image": "/images/project-04-gallery-02.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      }
+    ]
+  },
+  {
+    "id": "project-05",
+    "slug": "project-title-05",
+    "title": "Project Title 05",
+    "type": "Contemporary Office",
+    "category": "WORKSPACE",
+    "year": "2026",
+    "descriptions": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    ],
+    "tools": [
+      "autocad",
+      "sketchup",
+      "photoshop"
+    ],
+    "cover": "/images/project-05-cover.jpg",
+    "gallery": [
+      {
+        "image": "/images/project-05-gallery-01.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "image": "/images/project-05-gallery-02.jpg",
+        "caption": "Lorem ipsum dolor sit amet."
+      }
+    ]
+  }
+]

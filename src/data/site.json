@@ -1,0 +1,126 @@
+{
+  "name": "Your Name",
+  "role": "Interior Designer & Architect",
+  "tagline": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  "universityOrStudio": "Your University / Studio",
+  "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  "portrait": "/images/portrait.jpg",
+  "email": "REPLACE_ME",
+  "phone": "REPLACE_ME",
+  "location": "REPLACE_ME",
+  "social": {
+    "behance": "REPLACE_ME",
+    "linkedin": "REPLACE_ME",
+    "instagram": "REPLACE_ME"
+  },
+  "interests": [
+    "Lorem ipsum",
+    "Spatial Design",
+    "Material Exploration"
+  ],
+  "education": [
+    {
+      "degree": "Your Degree",
+      "institution": "Your Institution",
+      "year": "REPLACE_ME",
+      "details": "Lorem ipsum dolor sit amet."
+    }
+  ],
+  "designSkills": [
+    "Space Planning",
+    "Interior Design",
+    "Furniture Design",
+    "Material Selection",
+    "3D Visualization"
+  ],
+  "experience": [
+    {
+      "role": "Your Position",
+      "organization": "Your Organization",
+      "duration": "REPLACE_ME",
+      "description": "Lorem ipsum dolor sit amet."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Your Certification",
+      "issuer": "REPLACE_ME",
+      "year": "REPLACE_ME"
+    }
+  ],
+  "competitions": [
+    {
+      "name": "Your Competition",
+      "achievement": "REPLACE_ME",
+      "year": "REPLACE_ME"
+    }
+  ],
+  "softwareSkills": [
+    {
+      "name": "AutoCAD",
+      "icon": "autocad"
+    },
+    {
+      "name": "SketchUp",
+      "icon": "sketchup"
+    },
+    {
+      "name": "Adobe Photoshop",
+      "icon": "photoshop"
+    },
+    {
+      "name": "Adobe Illustrator",
+      "icon": "illustrator"
+    },
+    {
+      "name": "Blender",
+      "icon": "blender"
+    }
+  ],
+  "resumeUrl": "REPLACE_ME",
+  "siteUrl": "REPLACE_ME",
+  "socialImage": "REPLACE_ME",
+  "formspreeEndpoint": "REPLACE_ME",
+  "ui": {
+    "greeting": "Hello, I am",
+    "homeLabel": "Home",
+    "worksLabel": "Selected Works",
+    "aboutLabel": "About",
+    "contactLabel": "Contact",
+    "scrollLabel": "Scroll to explore",
+    "worksTitle": "Selected Works",
+    "worksSubtitle": "A selection of spaces shaped through material, light, and careful attention to detail.",
+    "aboutTitle": "About",
+    "aboutSubtitle": "A considered practice shaped by curiosity, craft, and the spaces between disciplines.",
+    "educationTitle": "Education",
+    "designSkillsTitle": "Design Skills",
+    "experienceTitle": "Experience",
+    "certificationsTitle": "Certifications and Courses",
+    "competitionsTitle": "Competitions",
+    "softwareSkillsTitle": "Software Skills",
+    "interestsTitle": "Interests",
+    "contactTitle": "Let's work together",
+    "contactSubtitle": "Have a space, story, or idea in mind? Start a conversation.",
+    "contactIntro": "I welcome thoughtful collaborations across interiors, architecture, and material exploration.",
+    "socialLabel": "Find me online",
+    "contactFormTitle": "Send an enquiry",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me a little about your project.",
+    "submitLabel": "Send message",
+    "sendingLabel": "Sending message",
+    "successMessage": "Thank you. Your message has been received.",
+    "errorMessage": "Something went wrong. Please try again.",
+    "configurationMessage": "The contact form is not configured yet. Please use the available contact details.",
+    "requiredMessage": "Please complete all required fields.",
+    "invalidEmailMessage": "Please enter a valid email address."
+  },
+  "seo": {
+    "title": "Your Name | Interior Design Portfolio",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "canonicalUrl": "REPLACE_ME"
+  }
+}
