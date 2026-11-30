@@ -1,10 +1,11 @@
 {
-  "name": "Your Name",
-  "role": "Interior Designer & Architect",
-  "tagline": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "universityOrStudio": "Your University / Studio",
-  "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  "portrait": "/images/portrait.jpg",
+  "portfolioTitle": "Design Portfolio",
+  "name": "",
+  "role": "",
+  "tagline": "Architectural working drawings, technical documentation and interior visualisation.",
+  "universityOrStudio": "",
+  "bio": "",
+  "portrait": "",
   "email": "REPLACE_ME",
   "phone": "REPLACE_ME",
   "location": "REPLACE_ME",
@@ -13,70 +14,17 @@
     "linkedin": "REPLACE_ME",
     "instagram": "REPLACE_ME"
   },
-  "interests": [
-    "Lorem ipsum",
-    "Spatial Design",
-    "Material Exploration"
-  ],
-  "education": [
-    {
-      "degree": "Your Degree",
-      "institution": "Your Institution",
-      "year": "REPLACE_ME",
-      "details": "Lorem ipsum dolor sit amet."
-    }
-  ],
+  "interests": [],
+  "education": [],
   "designSkills": [
-    "Space Planning",
-    "Interior Design",
-    "Furniture Design",
-    "Material Selection",
-    "3D Visualization"
+    "Working drawings",
+    "Joinery and furniture details",
+    "Interior visualisation"
   ],
-  "experience": [
-    {
-      "role": "Your Position",
-      "organization": "Your Organization",
-      "duration": "REPLACE_ME",
-      "description": "Lorem ipsum dolor sit amet."
-    }
-  ],
-  "certifications": [
-    {
-      "name": "Your Certification",
-      "issuer": "REPLACE_ME",
-      "year": "REPLACE_ME"
-    }
-  ],
-  "competitions": [
-    {
-      "name": "Your Competition",
-      "achievement": "REPLACE_ME",
-      "year": "REPLACE_ME"
-    }
-  ],
-  "softwareSkills": [
-    {
-      "name": "AutoCAD",
-      "icon": "autocad"
-    },
-    {
-      "name": "SketchUp",
-      "icon": "sketchup"
-    },
-    {
-      "name": "Adobe Photoshop",
-      "icon": "photoshop"
-    },
-    {
-      "name": "Adobe Illustrator",
-      "icon": "illustrator"
-    },
-    {
-      "name": "Blender",
-      "icon": "blender"
-    }
-  ],
+  "experience": [],
+  "certifications": [],
+  "competitions": [],
+  "softwareSkills": [],
   "resumeUrl": "REPLACE_ME",
   "siteUrl": "REPLACE_ME",
   "socialImage": "REPLACE_ME",
@@ -91,9 +39,9 @@
     "worksTitle": "Selected Works",
     "worksSubtitle": "A selection of spaces shaped through material, light, and careful attention to detail.",
     "aboutTitle": "About",
-    "aboutSubtitle": "A considered practice shaped by curiosity, craft, and the spaces between disciplines.",
+    "aboutSubtitle": "About the work in this portfolio.",
     "educationTitle": "Education",
-    "designSkillsTitle": "Design Skills",
+    "designSkillsTitle": "Portfolio focus",
     "experienceTitle": "Experience",
     "certificationsTitle": "Certifications and Courses",
     "competitionsTitle": "Competitions",
@@ -114,13 +62,14 @@
     "sendingLabel": "Sending message",
     "successMessage": "Thank you. Your message has been received.",
     "errorMessage": "Something went wrong. Please try again.",
-    "configurationMessage": "The contact form is not configured yet. Please use the available contact details.",
+    "configurationMessage": "The contact form is not configured yet.",
     "requiredMessage": "Please complete all required fields.",
-    "invalidEmailMessage": "Please enter a valid email address."
+    "invalidEmailMessage": "Please enter a valid email address.",
+    "aboutIntro": "The portfolio brings together technical documentation and independent interior visualisation studies."
   },
   "seo": {
-    "title": "Your Name | Interior Design Portfolio",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "title": "Design Portfolio",
+    "description": "A portfolio of architectural working drawings, technical documentation and interior visualisation studies.",
     "canonicalUrl": "REPLACE_ME"
   }
 }

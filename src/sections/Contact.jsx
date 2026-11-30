@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Container, Label, Reveal, Rule, SectionTitle, StaggerContainer } from '../components';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Container, Label, Reveal, Rule, SectionTitle } from '../components';
+
+const fieldStyle = 'mt-2 block min-h-11 w-full border border-stone bg-cream/40 px-3 py-2.5 text-base leading-relaxed text-primary placeholder:text-secondary focus:border-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson';
 
 const initialForm = {
   name: '',
@@ -14,6 +16,7 @@ function isConfigured(value) {
 }
 
 function Contact({ site }) {
+  const reduceMotion = useReducedMotion();
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const ui = site.ui || {};
@@ -81,17 +84,16 @@ function Contact({ site }) {
   };
 
   return (
-    <section id="contact" aria-label={ui.contactTitle} className="scroll-mt-20 bg-paper py-20 sm:py-28 lg:py-32">
+    <section id="contact" tabIndex={-1} aria-label={ui.contactTitle} className="scroll-mt-20 bg-paper pb-14 sm:pb-20 lg:pb-24">
       <Container>
-        <Rule className="mb-10 sm:mb-14" />
+        <Rule className="mb-6 sm:mb-8" />
         <Reveal>
-          <SectionTitle title={ui.contactTitle} subtitle={ui.contactSubtitle} className="mb-12 sm:mb-16" />
+          <SectionTitle title={ui.contactTitle} subtitle={ui.contactSubtitle} className="mb-7 sm:mb-9" />
         </Reveal>
 
-        <div className="grid gap-14 md:grid-cols-2 md:gap-16 lg:gap-24">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-12 lg:gap-20">
           <Reveal>
-            <Label>{ui.contactTitle}</Label>
-            <p className="mt-6 max-w-md text-lg font-light leading-relaxed text-secondary">
+            <p className="max-w-md text-base leading-relaxed text-secondary sm:text-lg">
               {ui.contactIntro}
             </p>
 
@@ -138,11 +140,14 @@ function Contact({ site }) {
             )}
           </Reveal>
 
-          <Reveal as="form" onSubmit={handleSubmit} noValidate aria-labelledby="contact-form-title">
-            <h2 id="contact-form-title" className="font-sans text-2xl font-heading text-primary">
+          <form onSubmit={handleSubmit} noValidate aria-labelledby="contact-form-title">
+            <h3 id="contact-form-title" className="font-sans text-xl font-heading text-primary sm:text-2xl">
               {ui.contactFormTitle}
-            </h2>
-            <StaggerContainer className="mt-8 space-y-7">
+            </h3>
+            {!isConfigured(site.formspreeEndpoint) && status.type !== 'configuration' && (
+              <p className="mt-3 text-sm leading-relaxed text-secondary">{ui.configurationMessage}</p>
+            )}
+            <div className="mt-5 space-y-5">
               <Field
                 label={ui.nameLabel}
                 name="name"
@@ -172,7 +177,7 @@ function Contact({ site }) {
                   required
                   rows="5"
                   onChange={updateField}
-                  className="mt-3 block w-full resize-y border-0 border-b border-stone bg-transparent px-0 py-3 text-base font-light text-primary placeholder:text-secondary focus:border-primary focus:outline-none focus:ring-0"
+                  className={`resize-y ${fieldStyle}`}
                 />
               </div>
               <input
@@ -189,32 +194,30 @@ function Contact({ site }) {
                 {status.message && (
                   <motion.div
                     key={`${status.type}-${status.message}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
+                    initial={reduceMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.16 }}
                     aria-live="polite"
                     role={status.type === 'error' ? 'alert' : undefined}
                   >
-                    <p className={`text-sm font-light ${status.type === 'success' ? 'text-primary' : 'text-crimson'}`}>
+                    <p className={`text-sm leading-relaxed ${status.type === 'success' ? 'text-primary' : 'text-crimson'}`}>
                       {status.message}
                     </p>
                   </motion.div>
                 )}
               </AnimatePresence>
-              <motion.button
+              <button
                 type="submit"
                 disabled={status.type === 'loading'}
-                whileTap={{ scale: 0.97 }}
-                whileHover={status.type === 'loading' ? undefined : { y: -2 }}
-                className="border-b border-primary pb-2 font-sans text-sm font-heading uppercase tracking-[0.14em] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson disabled:cursor-not-allowed disabled:opacity-50"
+                className="min-h-11 border-b border-primary font-sans text-sm font-heading uppercase tracking-[0.12em] text-primary hover:border-crimson hover:text-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {status.type === 'loading' ? ui.sendingLabel : ui.submitLabel}
-              </motion.button>
-            </StaggerContainer>
-          </Reveal>
+              </button>
+            </div>
+          </form>
         </div>
-        <Rule className="mt-16 sm:mt-24" />
+        <Rule className="mt-10 sm:mt-14" />
       </Container>
     </section>
   );
@@ -237,7 +240,7 @@ function Field({ label, name, type = 'text', value, placeholder, onChange, requi
         required={required}
         autoComplete={name}
         onChange={onChange}
-        className="mt-3 block w-full border-0 border-b border-stone bg-transparent px-0 py-3 text-base font-light text-primary placeholder:text-secondary focus:border-primary focus:outline-none focus:ring-0"
+        className={fieldStyle}
       />
     </div>
   );

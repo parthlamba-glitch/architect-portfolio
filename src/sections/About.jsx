@@ -29,18 +29,20 @@ function About({ site }) {
     : [];
   const ui = site.ui || {};
   const hasResume = hasValue(site.resumeUrl) && site.resumeUrl !== 'REPLACE_ME';
+  const detailCount = [education, designSkills, experience, certifications, competitions, softwareSkills]
+    .filter((entries) => entries.length > 0).length + Number(hasResume);
 
   return (
-    <section id="about" aria-label={ui.aboutTitle} className="scroll-mt-20 bg-paper py-20 sm:py-28 lg:py-32">
+    <section id="about" tabIndex={-1} aria-label={ui.aboutTitle} className="scroll-mt-20 bg-paper py-14 sm:py-20 lg:py-24">
       <Container>
-        <Rule className="mb-10 sm:mb-14" />
+        <Rule className="mb-6 sm:mb-8" />
         <Reveal>
-          <SectionTitle title={ui.aboutTitle} subtitle={ui.aboutSubtitle} className="mb-12 sm:mb-16" />
+          <SectionTitle title={ui.aboutTitle} subtitle={ui.aboutSubtitle} className="mb-7 sm:mb-9" />
         </Reveal>
 
-        <div className="grid gap-14 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.7fr)] md:gap-16 lg:gap-24">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-12 lg:gap-20">
           <Reveal>
-            <ImageReveal>
+            {hasValue(site.portrait) && <ImageReveal>
               <ImageWithLoader
                 src={site.portrait || undefined}
                 alt={hasValue(site.name) ? `${site.name} portrait` : 'Designer portrait'}
@@ -49,7 +51,7 @@ function About({ site }) {
                 placeholderLabel="Portrait study"
                 className="rounded-[2rem]"
               />
-            </ImageReveal>
+            </ImageReveal>}
             {hasValue(site.name) && (
               <h2 className="mt-8 font-sans text-3xl font-heading leading-tight text-primary sm:text-4xl">
                 I am {site.name}
@@ -59,6 +61,9 @@ function About({ site }) {
               <p className="mt-5 text-base font-light leading-relaxed text-secondary">
                 {site.bio}
               </p>
+            )}
+            {hasValue(ui.aboutIntro) && (
+              <p className="max-w-prose text-base leading-relaxed text-secondary sm:text-lg">{ui.aboutIntro}</p>
             )}
             {interests.length > 0 && (
               <div className="mt-10">
@@ -74,7 +79,7 @@ function About({ site }) {
             )}
           </Reveal>
 
-          <div className="grid gap-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-14">
+          <div className={`grid content-start gap-8 ${detailCount > 1 ? 'lg:grid-cols-2' : ''}`}>
             {education.length > 0 && (
               <InfoBlock title={ui.educationTitle}>
                 <div className="space-y-7">
@@ -133,7 +138,7 @@ function About({ site }) {
               <InfoBlock title={ui.designSkillsTitle}>
                 <ul className="space-y-3">
                   {designSkills.map((skill) => (
-                    <li key={skill} className="flex items-start gap-3 text-sm font-light text-primary">
+                    <li key={skill} className="flex items-start gap-3 text-sm leading-relaxed text-primary sm:text-base">
                       <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-crimson" />
                       {skill}
                     </li>
@@ -214,7 +219,6 @@ function About({ site }) {
             )}
           </div>
         </div>
-        <Rule className="mt-16 sm:mt-24" />
       </Container>
     </section>
   );
@@ -224,7 +228,7 @@ function InfoBlock({ title, children }) {
   return (
     <Reveal className="border-t border-stone pt-5">
       <section aria-label={title}>
-      <h3 className="mb-6 font-sans text-xs font-heading uppercase tracking-[0.18em] text-primary">
+      <h3 className="mb-4 font-sans text-xs font-heading uppercase tracking-[0.14em] text-primary">
         {title}
       </h3>
       {children}

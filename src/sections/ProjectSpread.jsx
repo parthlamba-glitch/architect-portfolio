@@ -12,6 +12,7 @@ import {
   TagUnderline,
   ToolIcon,
 } from '../components';
+import ProjectPresentation from './ProjectPresentation';
 
 const toolNames = {
   autocad: 'AutoCAD',
@@ -22,11 +23,21 @@ const toolNames = {
   sketchup: 'SketchUp',
 };
 
-function ProjectSpread({ project, index }) {
+function ProjectSpread({ project, index, isLast }) {
+  if (Array.isArray(project.deliverables)) {
+    return <ProjectPresentation project={project} index={index} isLast={isLast} />;
+  }
+
+  return <LegacyProjectSpread project={project} index={index} />;
+}
+
+function LegacyProjectSpread({ project, index }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const descriptions = Array.isArray(project.descriptions) ? project.descriptions : [];
   const tools = Array.isArray(project.tools) ? project.tools : [];
   const gallery = Array.isArray(project.gallery) ? project.gallery : [];
+
+  const inspectable = gallery.filter((item) => item.image);
 
   return (
     <section
@@ -36,14 +47,14 @@ function ProjectSpread({ project, index }) {
     >
       <Container>
         <Rule className="mb-10 sm:mb-14" />
-        <div className="grid gap-10 md:grid-cols-3 md:gap-12 lg:gap-16">
-          <Reveal className="order-2 md:order-1 md:col-span-1">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:gap-8 lg:grid-cols-3 lg:gap-16">
+          <Reveal className="order-2 min-w-0 md:order-1">
             <div className="relative mb-6 hidden h-24 sm:h-28 md:block">
               <BigNumber number={index + 1} className="absolute -left-2 -top-3" />
             </div>
             <h2
               id={`${project.id}-title`}
-              className="font-sans text-3xl font-heading leading-tight text-primary sm:text-4xl"
+              className="break-words font-sans text-3xl font-heading leading-tight text-primary sm:text-4xl"
             >
               {project.title}
             </h2>
@@ -71,12 +82,12 @@ function ProjectSpread({ project, index }) {
             )}
           </Reveal>
 
-          <ImageReveal className="order-1 md:order-2 md:col-span-2">
+          <ImageReveal className="order-1 min-w-0 md:order-2 lg:col-span-2">
             {project.cover && (
               <div className="relative">
                 <ImageWithLoader
                   src={project.cover}
-                  alt={`${project.title} — ${project.type || 'Interior design project'}`}
+                  alt={project.coverAlt ?? `${project.title} — ${project.type || 'Interior design project'}`}
                   aspectRatio="4 / 3"
                   placeholderLabel="Project image"
                   placeholderNumber={index + 1}
@@ -94,35 +105,47 @@ function ProjectSpread({ project, index }) {
             <div className="mb-6 flex items-center justify-between gap-5">
               <TagUnderline>Gallery</TagUnderline>
               <span className="text-xs font-light text-secondary">
-                {gallery.length} {gallery.length === 1 ? 'image' : 'images'}
+                {`${gallery.length} ${gallery.length === 1 ? 'image' : 'images'}`}
               </span>
             </div>
             <StaggerContainer className="grid gap-6 sm:grid-cols-2">
-              {gallery.map((item, galleryIndex) => (
-                <Reveal key={`${project.id}-gallery-${galleryIndex}`}>
-                  <figure>
-                  <button
-                    type="button"
-                    className="block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-crimson"
-                    aria-label={`Open ${project.title} gallery image ${galleryIndex + 1}`}
-                    onClick={() => setLightboxIndex(galleryIndex)}
-                  >
-                    <ImageWithLoader
-                      src={item.image}
-                      alt={`${project.title} gallery image ${galleryIndex + 1}`}
-                      aspectRatio="4 / 3"
-                      placeholderLabel="Gallery image"
-                      placeholderNumber={galleryIndex + 1}
-                    />
-                  </button>
-                  {item.caption && (
-                    <figcaption className="mt-3 text-sm font-light leading-relaxed text-secondary">
-                      {item.caption}
-                    </figcaption>
-                  )}
-                  </figure>
-                </Reveal>
-              ))}
+              {gallery.map((item, galleryIndex) => {
+                const title = item.title?.trim() || `Gallery item ${galleryIndex + 1}`;
+                const image = (
+                  <ImageWithLoader
+                    src={item.image}
+                    alt={item.alt ?? `${project.title} gallery image ${galleryIndex + 1}`}
+                    aspectRatio="4 / 3"
+                    placeholderLabel={title}
+                    unavailableLabel={`${title} — Preview unavailable`}
+                    placeholderNumber={galleryIndex + 1}
+                  />
+                );
+                const lightboxPosition = inspectable.indexOf(item);
+
+                return (
+                  <Reveal key={item.id ?? `${project.id}-gallery-${galleryIndex}`}>
+                    <figure>
+                      {lightboxPosition < 0 ? image : (
+                        <button
+                          type="button"
+                          className="block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-crimson"
+                          aria-label={`Open ${title}`}
+                          onClick={() => setLightboxIndex(lightboxPosition)}
+                        >
+                          {image}
+                        </button>
+                      )}
+                      {(item.image || item.caption) && (
+                        <figcaption className="mt-3 text-sm font-light leading-relaxed text-secondary">
+                          {item.image && <span className="block font-heading">{title}</span>}
+                          {item.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  </Reveal>
+                );
+              })}
             </StaggerContainer>
           </div>
         )}
@@ -131,7 +154,7 @@ function ProjectSpread({ project, index }) {
 
       {lightboxIndex !== null && (
         <Lightbox
-          images={gallery}
+          images={inspectable}
           initialIndex={lightboxIndex}
           projectTitle={project.title}
           onClose={() => setLightboxIndex(null)}

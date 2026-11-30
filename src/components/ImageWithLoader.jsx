@@ -9,6 +9,7 @@ function ImageWithLoader({
   objectFit = 'cover',
   priority = false,
   placeholderLabel = 'Image unavailable',
+  unavailableLabel,
   placeholderNumber,
 }) {
   const [status, setStatus] = useState(src ? 'loading' : 'error');
@@ -43,10 +44,13 @@ function ImageWithLoader({
       {!isReady && (
         <div
           role={hasFailed ? 'img' : undefined}
-          aria-label={hasFailed ? alt || 'Image unavailable' : undefined}
+          aria-label={hasFailed ? unavailableLabel || alt || 'Image unavailable' : undefined}
           className="absolute inset-0"
         >
-          <ImagePlaceholder label={placeholderLabel} number={placeholderNumber} />
+          <ImagePlaceholder
+            label={hasFailed && unavailableLabel ? unavailableLabel : placeholderLabel}
+            number={placeholderNumber}
+          />
         </div>
       )}
     </div>

@@ -1,60 +1,60 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Container, Label } from '../components';
-import { useReducedMotion } from 'framer-motion';
 
 function Hero({ site }) {
   const { greeting, scrollLabel } = site.ui;
   const shouldReduceMotion = useReducedMotion();
   const entrance = (delay) => ({
-    initial: shouldReduceMotion ? false : { opacity: 0, y: 28 },
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 10 },
     animate: shouldReduceMotion ? undefined : { opacity: 1, y: 0 },
     transition: shouldReduceMotion
       ? undefined
-      : { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+      : { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] },
   });
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="min-h-[calc(100vh-5rem)]">
-      <Container className="flex min-h-[calc(100vh-5rem)] flex-col justify-between py-20 sm:py-28 lg:py-32">
+    <section id="home" tabIndex={-1} aria-labelledby="hero-title">
+      <Container className="flex min-h-[clamp(23rem,65svh,37rem)] flex-col items-start justify-center py-14 sm:py-20">
         <div className="max-w-5xl">
-          <motion.div {...entrance(0)}>
-            <Label>{site.universityOrStudio}</Label>
-          </motion.div>
-          <motion.p
-            {...entrance(0.18)}
-            className="mt-12 font-sans text-2xl font-light leading-tight text-primary sm:text-4xl"
+          {site.universityOrStudio && (
+            <motion.div {...entrance(0)}>
+              <Label>{site.universityOrStudio}</Label>
+            </motion.div>
+          )}
+          {site.name && greeting && <motion.p
+            {...entrance(0.06)}
+            className="mt-8 font-sans text-2xl leading-tight text-primary sm:text-4xl"
           >
             {greeting}
-          </motion.p>
+          </motion.p>}
           <motion.h1
-            {...entrance(0.32)}
+            {...entrance(0.1)}
             id="hero-title"
-            className="mt-3 max-w-4xl break-words font-sans text-6xl font-heading leading-[0.98] text-primary sm:text-8xl lg:text-9xl"
+            className="mt-3 max-w-full text-balance break-words font-sans text-[clamp(3.25rem,8.5vw,7rem)] font-heading leading-[1.02] tracking-tight text-primary"
           >
-            {site.name}
+            {site.name || site.portfolioTitle}
           </motion.h1>
-          <motion.p
-            {...entrance(0.5)}
+          {site.role && <motion.p
+            {...entrance(0.14)}
             className="mt-7 font-sans text-lg font-heading text-primary sm:text-2xl"
           >
             {site.role}
-          </motion.p>
+          </motion.p>}
           <motion.p
-            {...entrance(0.64)}
-            className="mt-5 max-w-xl text-base font-light leading-relaxed text-secondary sm:text-lg"
+            {...entrance(0.18)}
+            className="mt-5 max-w-[48ch] text-pretty text-base leading-relaxed text-secondary sm:mt-6 sm:text-xl"
           >
             {site.tagline}
           </motion.p>
         </div>
 
-        <motion.a
-          {...entrance(0.86)}
+        <a
           href="#works"
-          className="mt-20 flex w-fit flex-col gap-3 font-sans text-xs font-heading uppercase tracking-[0.2em] text-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+          className="mt-8 inline-flex min-h-11 items-center gap-4 border-b border-stone font-sans text-xs font-heading uppercase tracking-[0.15em] text-crimson hover:border-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:mt-10"
         >
           <span>{scrollLabel}</span>
-          <span aria-hidden="true" className="h-10 w-px bg-crimson" />
-        </motion.a>
+          <span aria-hidden="true" className="text-base leading-none">↓</span>
+        </a>
       </Container>
     </section>
   );

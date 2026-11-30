@@ -42,7 +42,7 @@ function Seo({ site }) {
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
-    setMeta('property', 'og:site_name', site.name);
+    setMeta('property', 'og:site_name', site.portfolioTitle || site.name);
     setMeta('property', 'og:url', siteUrl);
     setMeta('property', 'og:image', socialImage);
     setMeta('name', 'twitter:card', socialImage ? 'summary_large_image' : 'summary');
@@ -57,7 +57,7 @@ function Seo({ site }) {
         canonical.rel = 'canonical';
         document.head.appendChild(canonical);
       }
-      canonical.href = site.seo?.canonicalUrl || siteUrl;
+      canonical.href = isConfigured(site.seo?.canonicalUrl) ? site.seo.canonicalUrl : siteUrl;
     } else {
       canonical?.remove();
     }

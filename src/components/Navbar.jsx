@@ -42,24 +42,24 @@ function Navbar({ site }) {
   return (
     <header className="bg-cream">
       <nav aria-label="Primary navigation">
-        <Container className="flex min-h-20 items-center justify-between gap-6">
+        <Container className="flex min-h-[4.25rem] items-center justify-between gap-4 sm:min-h-[4.5rem]">
           <a
             href="#home"
-            className="font-sans text-sm font-heading uppercase tracking-[0.12em] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+            className="inline-flex min-h-11 min-w-0 items-center break-words font-sans text-sm font-heading uppercase tracking-[0.12em] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
             onClick={closeMenu}
           >
-            {site.name}
+            {site.name || site.portfolioTitle}
           </a>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-6 md:flex lg:gap-9">
             {navigation.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative font-sans text-xs font-heading uppercase tracking-[0.16em] text-primary transition-colors duration-300 hover:text-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+                className="group relative inline-flex min-h-11 items-center whitespace-nowrap font-sans text-xs font-heading uppercase tracking-[0.13em] text-primary motion-safe:transition-colors hover:text-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
               >
                 {item.label}
-                <span className="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-crimson transition-transform duration-300 group-hover:scale-x-100" />
+                <span className="absolute bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-crimson motion-safe:transition-transform group-hover:scale-x-100" />
               </a>
             ))}
           </div>
@@ -67,7 +67,7 @@ function Navbar({ site }) {
           <button
             ref={menuButtonRef}
             type="button"
-            className="flex items-center gap-3 font-sans text-xs font-heading uppercase tracking-[0.16em] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson md:hidden"
+            className="flex min-h-11 shrink-0 items-center gap-3 font-sans text-xs font-heading uppercase tracking-[0.14em] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson md:hidden"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsMenuOpen((open) => !open)}
@@ -89,24 +89,21 @@ function Navbar({ site }) {
               initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden md:hidden"
             >
-          <Container className="py-6">
-            <div className="flex flex-col items-start gap-5">
+          <Container className="py-3">
+            <div className="divide-y divide-stone">
               {navigation.map((item, index) => (
-                <motion.a
+                <a
                   key={item.href}
                   ref={index === 0 ? firstMenuLinkRef : undefined}
                   href={item.href}
-                  initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: shouldReduceMotion ? 0 : index * 0.06, duration: shouldReduceMotion ? 0 : 0.25 }}
-                  className="font-sans text-sm font-heading uppercase tracking-[0.16em] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+                  className="flex min-h-11 items-center font-sans text-sm font-heading uppercase tracking-[0.12em] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-crimson"
                   onClick={closeMenu}
                 >
                   {item.label}
-                </motion.a>
+                </a>
               ))}
             </div>
             {socialLinks.length > 0 && (

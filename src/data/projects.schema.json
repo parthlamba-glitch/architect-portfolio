@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio project records",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/project"
+  },
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "object",
+      "required": [
+        "src",
+        "mimeType"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^/portfolio-media/"
+        },
+        "mimeType": {
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/avif",
+            "image/svg+xml"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "sheet": {
+      "type": "object",
+      "required": [
+        "src",
+        "mimeType"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^/portfolio-media/"
+        },
+        "mimeType": {
+          "const": "application/pdf"
+        }
+      },
+      "additionalProperties": false
+    },
+    "progress": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "conceptual",
+            "ongoing",
+            "completed",
+            "executed",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "enum": [
+            "owner-confirmed",
+            "documented"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "executed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "deliverable": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "stage",
+        "title",
+        "alt",
+        "media"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "kind": {
+          "enum": [
+            "plan",
+            "ceiling-plan",
+            "reflected-ceiling-plan",
+            "lighting-plan",
+            "furniture-layout",
+            "elevation",
+            "section",
+            "construction-detail",
+            "furniture-detail",
+            "tile-setting-out",
+            "sheet",
+            "sketch",
+            "diagram",
+            "material-board",
+            "model-view",
+            "render",
+            "photograph"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "orientation",
+            "documentation",
+            "detail",
+            "visualisation",
+            "supporting"
+          ]
+        },
+        "drawingIssue": {
+          "enum": [
+            "concept",
+            "working",
+            "final",
+            "as-built"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "caption": {
+          "$ref": "#/$defs/text"
+        },
+        "alt": {
+          "$ref": "#/$defs/text"
+        },
+        "media": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "preview": {
+              "$ref": "#/$defs/image"
+            },
+            "thumbnail": {
+              "$ref": "#/$defs/image"
+            },
+            "detail": {
+              "$ref": "#/$defs/image"
+            },
+            "sheet": {
+              "$ref": "#/$defs/sheet"
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "maxProperties": 0
+            },
+            {
+              "required": [
+                "preview"
+              ]
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "group",
+        "presentation",
+        "context",
+        "progress",
+        "coverDeliverableId",
+        "deliverables"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "group": {
+          "enum": [
+            "technical-documentation",
+            "interior-visualisation"
+          ]
+        },
+        "presentation": {
+          "enum": [
+            "case-study",
+            "focused-study",
+            "visualisation-study"
+          ]
+        },
+        "context": {
+          "enum": [
+            "studio",
+            "academic",
+            "personal",
+            "unknown"
+          ]
+        },
+        "contribution": {
+          "$ref": "#/$defs/text"
+        },
+        "progress": {
+          "$ref": "#/$defs/progress"
+        },
+        "coverDeliverableId": {
+          "$ref": "#/$defs/key"
+        },
+        "deliverables": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/deliverable"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "group": {
+                "const": "interior-visualisation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "presentation": {
+                "const": "visualisation-study"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "presentation": {
+                "enum": [
+                  "case-study",
+                  "focused-study"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

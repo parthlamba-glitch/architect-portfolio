@@ -168,7 +168,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
                 {imageStatus !== 'error' ? (
                   <img
                     src={activeImage.image}
-                    alt={`${projectTitle || 'Project'} — ${activeImage.caption || 'Gallery image'}`}
+                    alt={activeImage.alt ?? `${projectTitle || 'Project'} — ${activeImage.caption || 'Gallery image'}`}
                     className={`max-h-[70vh] w-full object-contain ${
                       imageStatus === 'loading' ? 'opacity-0' : 'opacity-100'
                     }`}

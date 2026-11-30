@@ -607,3 +607,43 @@ You are continuing an existing, partially completed architectural portfolio webs
 State which files changed, describe visible and behavioral impact in plain language, list commands and manual checks actually performed, and disclose unverified items. Keep the task narrow and wait for owner confirmation before major design or data migrations.
 
 **The immediate next task is content refinement and an owner-provided asset/project inventory—not implementation of the new drawing-focused architecture until the real content and desired schema are agreed.**
+
+## 17. Phase 5 approval and Phase 7 validation
+
+The owner approved Phase 5, Drawing and PDF Viewer. The historical next-task note above has been superseded by the later phase approvals.
+
+Outstanding Phase 7 validation:
+
+- [ ] On a physical multi-touch device, test pinch-to-zoom, touch dragging, and the transition from two-finger pinch to one-finger pan. The Phase 7 browser reported zero touch points.
+- [ ] With a screen reader, verify spoken announcements for loading, errors, page changes, and zoom status. Phase 7 verified the accessible live-region contents in the browser.
+- [ ] Test the viewer with the operating system's reduced-motion preference enabled. The Phase 7 JavaScript preference simulation passed, but the operating system preference was not changed.
+- [x] During performance optimisation, recheck PDF.js lazy loading and the sizes of emitted support files. Production request tracing confirmed that the viewer waits for activation and PDF.js and its worker wait for a PDF. Removing the unused scripting payload reduced PDF support files from 3,369,297 to 2,893,960 bytes.
+
+Preserve the approved project data, the current portfolio structure, and all 19 original illustration files. Keep original illustrations private and add media only after separate owner approval.
+
+## 18. Phase 6 approval and Phase 7 start
+
+The owner approved Phase 6, Visual Refinement. The completed refinements tightened the hero and navigation, replaced the mobile Selected Works carousel with an ordered vertical list, distinguished technical and visualisation entries with the existing palette, improved drawing-index tap targets and title wrapping, and clarified the About and Contact layouts. Entrance motion was shortened. The approved project records, anchors, drawing viewer behaviour, and all 19 original illustrations were preserved. The production build and browser regression at 1440 × 900, 768 × 1024, and 390 × 844 passed.
+
+The owner authorised Phase 7, Testing and Optimisation. Deployment and Phase 8 await separate approval.
+
+Phase 7 corrected keyboard focus after section navigation, added a keyboard bypass for the navigation, fixed 320 px horizontal overflow, and made social metadata available in the initial HTML. The drawing dialog now updates persistent live regions for loading, errors, and settled zoom and page status. The initial page loads the font stylesheet from the document head, and the drawing dialog itself is loaded on demand.
+
+The local production Chromium regression covered all eight project links, 22 drawing links and 25 unavailable previews at 1440 × 900, 768 × 1024 and 390 × 844. A 320 px reflow check also passed after correction. An isolated production fixture verified image and multipage PDF rendering, fallback, Escape and focus restoration, and browser live-region contents. A second browser engine could not be connected. The remaining physical-device, spoken screen-reader, and operating-system preference checks are listed above. No approved public media was present to inspect for title-block or metadata redaction.
+
+## 19. Phase 7 core accepted, final validation open
+
+The owner accepted the Phase 7 core implementation. The production build, Chromium regression, responsive checks, performance improvements, and privacy checks passed within the tested scope. Phase 7 remains open pending the checks below and the owner's explicit approval. Phase 8 and deployment remain paused.
+
+### Final validation checklist
+
+- [ ] **Physical touch.** Use a real multi-touch phone or tablet that can reach the local fixture preview. Verify pinch zoom, touch dragging, a smooth transition from two fingers to one, and drawing boundaries. The managed browser reported zero touch points.
+- [ ] **Screen reader.** Use an actual screen reader with audible output or a speech transcript. Verify announcements for loading, page changes, zoom, fallback, and errors. Verify the dialog name, focus containment, closing, and restoration to the launch control. Chromium confirmed live-region updates and keyboard behaviour. Spoken output remains unverified.
+- [ ] **OS reduced motion.** Enable the operating system's reduced-motion preference and confirm the browser detects it. Check the portfolio entrances and drawing viewer. The simulated JavaScript preference passed, but there has been no OS-level test.
+- [ ] **Edge and Firefox.** Use working Microsoft Edge and Firefox sessions that can reach the local production build and isolated viewer fixtures. Check navigation, responsive layout, PDF rendering, keyboard behaviour, and modal interactions. Edge was unavailable through the managed browser interface, and the Firefox attempt did not establish a test session.
+
+### Public media status and privacy gate
+
+A read-only recheck found eight project records, 25 deliverables with empty media, zero public assets apart from the repository marker, and 19 original illustrations. All 25 unavailable-media states must be preserved. No photographs, renders, or drawing previews have been approved for public use. Stock images, placeholders presented as real work, and original source files are excluded. Public media preparation is separate work after Phase 7.
+
+Before any derivative becomes public, review its visible title blocks and annotations, hidden PDF text, embedded metadata, attachments, and layers. Keep the 19 originals private and in place. Review applies to each proposed derivative before it is approved for publication.

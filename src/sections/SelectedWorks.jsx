@@ -1,73 +1,72 @@
-import projects from '../data/projects.json';
 import {
-  BigNumber,
   Container,
   ImageReveal,
   Reveal,
   ImageWithLoader,
   SectionTitle,
-  StaggerContainer,
-  TagUnderline,
 } from '../components';
 
-function SelectedWorks({ site }) {
+function SelectedWorks({ site, projects }) {
   const { worksTitle, worksSubtitle } = site.ui;
 
   return (
-    <section id="works" aria-label={worksTitle} className="py-20 sm:py-28 lg:py-32">
+    <section id="works" tabIndex={-1} aria-label={worksTitle} className="py-14 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-crimson sm:py-20">
       <Container>
         <Reveal>
           <SectionTitle
             title={worksTitle}
             subtitle={worksSubtitle}
-            className="mb-12 sm:mb-16"
+            className="mb-8 sm:mb-10"
           />
         </Reveal>
 
         {projects.length > 0 && (
-          <StaggerContainer className="-mx-6 flex snap-x snap-mandatory gap-8 overflow-x-auto px-6 pb-6 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-16 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <Reveal
-                key={project.id}
-                className="min-w-[min(82vw,24rem)] snap-start md:min-w-0"
-              >
-                <a
-                  href={`#project-${project.id}`}
-                  aria-label={`View ${project.title}`}
-                  className="group relative block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-crimson"
-                >
-                  <div className="relative overflow-hidden">
-                    <BigNumber
-                      number={index + 1}
-                      className="absolute -left-2 -top-5 z-10 sm:-left-4 sm:-top-7"
-                    />
-                    <ImageReveal>
-                      <ImageWithLoader
-                        src={project.cover}
-                        alt={`${project.title} — ${project.type}`}
-                        aspectRatio="4 / 3"
-                        placeholderLabel="Project image"
-                        placeholderNumber={index + 1}
-                        className="[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out group-hover:[&>img]:scale-[1.05]"
-                      />
-                    </ImageReveal>
-                  </div>
-                  <div className="mt-6 flex items-start justify-between gap-5">
-                    <h3 className="relative max-w-[16rem] font-sans text-xl font-heading leading-tight text-primary sm:text-2xl">
-                      {project.title}
-                      <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
-                    </h3>
-                    <span className="shrink-0 pt-1 text-sm font-light text-secondary transition-colors duration-300 group-hover:text-crimson">
-                      {project.year}
+          <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-3">
+            {projects.map((project, index) => {
+              const visualisation = project.group === 'interior-visualisation';
+              const unavailable = project.coverDeliverableId && !project.cardCover && !project.cover;
+              const categoryTone = visualisation ? 'text-olive' : 'text-crimson';
+              return (
+                <li key={project.id} className="min-w-0 border-t border-stone">
+                  <a
+                    href={`#project-${project.id}`}
+                    aria-label={`View ${project.title}`}
+                    className="group grid h-full grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-2 px-1 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson sm:gap-x-3 sm:py-5"
+                  >
+                    <span aria-hidden="true" className={`pt-px text-sm font-heading tabular-nums ${categoryTone}`}>
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                  </div>
-                  <TagUnderline className="mt-4 uppercase tracking-[0.16em]">
-                    {project.category}
-                  </TagUnderline>
-                </a>
-              </Reveal>
-            ))}
-          </StaggerContainer>
+                    <div className="min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className={`text-xs font-heading uppercase leading-snug tracking-[0.12em] ${categoryTone}`}>{project.category}</p>
+                        <span aria-hidden="true" className="shrink-0 text-sm leading-none text-secondary group-hover:text-crimson">↓</span>
+                      </div>
+                      <h3 className="mt-2 break-words font-sans text-lg font-heading leading-tight text-primary group-hover:underline group-hover:decoration-stone group-hover:underline-offset-4 sm:text-xl">
+                        {project.title}
+                      </h3>
+                      {project.year && <p className="mt-2 text-sm text-secondary">{project.year}</p>}
+                      {unavailable ? (
+                        <p className="mt-3 border-l-2 border-stone pl-3 text-sm text-secondary">
+                          Preview unavailable
+                        </p>
+                      ) : (
+                        <ImageReveal className="mt-4 overflow-hidden">
+                          <ImageWithLoader
+                            src={project.cardCover ?? project.cover}
+                            alt={project.coverAlt ?? `${project.title} — ${project.type}`}
+                            aspectRatio="4 / 3"
+                            placeholderLabel="Project image"
+                            unavailableLabel={project.coverDeliverableId ? 'Preview unavailable' : undefined}
+                            placeholderNumber={index + 1}
+                          />
+                        </ImageReveal>
+                      )}
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
         )}
       </Container>
     </section>

@@ -3,12 +3,12 @@ import { motion, useReducedMotion } from 'framer-motion';
 const easeOut = [0.22, 1, 0.36, 1];
 
 export const revealVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 10 },
   visible: { opacity: 1, y: 0 },
 };
 
 export const imageRevealVariants = {
-  hidden: { opacity: 0, scale: 1.06 },
+  hidden: { opacity: 0, scale: 1.025 },
   visible: { opacity: 1, scale: 1 },
 };
 
@@ -16,7 +16,7 @@ export const staggerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.14,
+      staggerChildren: 0.06,
     },
   },
 };
@@ -41,7 +41,7 @@ export function Reveal({
       variants={revealVariants}
       {...props}
       transition={{
-        duration: shouldReduceMotion ? 0 : 0.8,
+        duration: shouldReduceMotion ? 0 : 0.45,
         delay: shouldReduceMotion ? 0 : delay,
         ease: easeOut,
       }}
@@ -86,7 +86,7 @@ export function ImageReveal({ children, className = '', amount = 0.2 }) {
       viewport={{ once: true, amount }}
       variants={imageRevealVariants}
       transition={{
-        duration: shouldReduceMotion ? 0 : 1,
+        duration: shouldReduceMotion ? 0 : 0.5,
         ease: easeOut,
       }}
     >

@@ -1,141 +1,345 @@
 [
   {
     "id": "project-01",
-    "slug": "project-title-01",
-    "title": "Project Title 01",
-    "type": "Residential Interior",
-    "category": "RESIDENTIAL",
-    "year": "2026",
-    "descriptions": [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    ],
-    "tools": [
-      "autocad",
-      "sketchup",
-      "photoshop"
-    ],
-    "cover": "/images/project-01-cover.jpg",
-    "gallery": [
+    "title": "Residential Interior — Working Drawings",
+    "summary": "Coordinated room elevations and decorative profiles, with local plans that orient the drawings.",
+    "group": "technical-documentation",
+    "presentation": "case-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "bedroom-elevations",
+    "deliverables": [
       {
-        "image": "/images/project-01-gallery-01.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "bedroom-key-plan",
+        "kind": "plan",
+        "stage": "orientation",
+        "title": "Bedroom key plan",
+        "drawingIssue": "working",
+        "alt": "Bedroom key plan",
+        "media": {}
       },
       {
-        "image": "/images/project-01-gallery-02.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "bedroom-elevations",
+        "kind": "elevation",
+        "stage": "documentation",
+        "title": "Bedroom wall elevations",
+        "drawingIssue": "working",
+        "caption": "Paired elevations show the bed wall and the opposite TV and storage wall.",
+        "alt": "Bedroom wall elevations",
+        "media": {}
+      },
+      {
+        "id": "lounge-elevations",
+        "kind": "elevation",
+        "stage": "documentation",
+        "title": "Lounge elevations",
+        "drawingIssue": "working",
+        "alt": "Lounge elevations",
+        "media": {}
+      },
+      {
+        "id": "wall-profiles",
+        "kind": "construction-detail",
+        "stage": "detail",
+        "title": "Wall profiles",
+        "drawingIssue": "working",
+        "alt": "Wall profiles",
+        "media": {}
+      },
+      {
+        "id": "dining-elevations",
+        "kind": "elevation",
+        "stage": "supporting",
+        "title": "Dining room elevations",
+        "drawingIssue": "working",
+        "alt": "Dining room elevations",
+        "media": {}
       }
     ]
   },
   {
     "id": "project-02",
-    "slug": "project-title-02",
-    "title": "Project Title 02",
-    "type": "Modern Commercial Space",
-    "category": "COMMERCIAL",
-    "year": "2026",
-    "descriptions": [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    ],
-    "tools": [
-      "autocad",
-      "sketchup",
-      "photoshop"
-    ],
-    "cover": "/images/project-02-cover.jpg",
-    "gallery": [
+    "title": "Custom Bedroom Furniture — Technical Details",
+    "summary": "Bed, bedside table and ottoman drawings with enlarged technical details.",
+    "group": "technical-documentation",
+    "presentation": "case-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "bedroom-elevation",
+    "deliverables": [
       {
-        "image": "/images/project-02-gallery-01.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "bedroom-elevation",
+        "kind": "elevation",
+        "stage": "orientation",
+        "title": "Overall bedroom elevation",
+        "drawingIssue": "working",
+        "alt": "Overall bedroom elevation",
+        "media": {}
       },
       {
-        "image": "/images/project-02-gallery-02.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "bed-plan",
+        "kind": "plan",
+        "stage": "documentation",
+        "title": "Bed plan",
+        "drawingIssue": "working",
+        "alt": "Bed plan",
+        "media": {}
+      },
+      {
+        "id": "bed-elevations",
+        "kind": "elevation",
+        "stage": "documentation",
+        "title": "Bed front and side elevations",
+        "drawingIssue": "working",
+        "alt": "Bed front and side elevations",
+        "media": {}
+      },
+      {
+        "id": "bed-corner",
+        "kind": "furniture-detail",
+        "stage": "detail",
+        "title": "Bed corner detail",
+        "drawingIssue": "working",
+        "alt": "Bed corner detail",
+        "media": {}
+      },
+      {
+        "id": "bedside-table",
+        "kind": "furniture-detail",
+        "stage": "documentation",
+        "title": "Bedside table views",
+        "drawingIssue": "working",
+        "alt": "Bedside table views",
+        "media": {}
+      },
+      {
+        "id": "ottoman",
+        "kind": "furniture-detail",
+        "stage": "documentation",
+        "title": "Ottoman views",
+        "drawingIssue": "working",
+        "alt": "Ottoman views",
+        "media": {}
       }
     ]
   },
   {
     "id": "project-03",
-    "slug": "project-title-03",
-    "title": "Project Title 03",
-    "type": "Minimalist Apartment",
-    "category": "RESIDENTIAL",
-    "year": "2026",
-    "descriptions": [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    ],
-    "tools": [
-      "autocad",
-      "sketchup",
-      "photoshop"
-    ],
-    "cover": "/images/project-03-cover.jpg",
-    "gallery": [
+    "title": "Bathroom Interior — Technical Documentation",
+    "summary": "Bathroom layout, floor tile setting-out, coordinated wall elevations and a niche section.",
+    "group": "technical-documentation",
+    "presentation": "case-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "tile-setting-out",
+    "deliverables": [
       {
-        "image": "/images/project-03-gallery-01.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "bathroom-layout",
+        "kind": "plan",
+        "stage": "orientation",
+        "title": "Bathroom layout and elevation orientation",
+        "drawingIssue": "concept",
+        "alt": "Bathroom layout and elevation orientation",
+        "media": {}
       },
       {
-        "image": "/images/project-03-gallery-02.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "tile-setting-out",
+        "kind": "tile-setting-out",
+        "stage": "documentation",
+        "title": "Floor tile setting-out",
+        "drawingIssue": "concept",
+        "caption": "The setting-out drawing locates the tile layout within the bathroom plan.",
+        "alt": "Floor tile setting-out",
+        "media": {}
+      },
+      {
+        "id": "bathroom-elevations",
+        "kind": "elevation",
+        "stage": "documentation",
+        "title": "Bathroom elevations A–D",
+        "drawingIssue": "concept",
+        "alt": "Bathroom elevations A–D",
+        "media": {}
+      },
+      {
+        "id": "niche-section",
+        "kind": "section",
+        "stage": "detail",
+        "title": "Niche section",
+        "drawingIssue": "concept",
+        "alt": "Niche section",
+        "media": {}
       }
     ]
   },
   {
     "id": "project-04",
-    "slug": "project-title-04",
-    "title": "Project Title 04",
-    "type": "Hospitality Design",
-    "category": "HOSPITALITY",
-    "year": "2026",
-    "descriptions": [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    ],
-    "tools": [
-      "autocad",
-      "sketchup",
-      "photoshop"
-    ],
-    "cover": "/images/project-04-cover.jpg",
-    "gallery": [
+    "title": "Residential Bar — Joinery Documentation",
+    "summary": "Bar-unit plan and elevation with shelving, cabinet and lighting annotations.",
+    "group": "technical-documentation",
+    "presentation": "focused-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "bar-elevation",
+    "deliverables": [
       {
-        "image": "/images/project-04-gallery-01.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "bar-plan",
+        "kind": "plan",
+        "stage": "orientation",
+        "title": "Bar-unit plan",
+        "drawingIssue": "concept",
+        "alt": "Bar-unit plan",
+        "media": {}
       },
       {
-        "image": "/images/project-04-gallery-02.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "bar-elevation",
+        "kind": "elevation",
+        "stage": "documentation",
+        "title": "Bar-unit elevation",
+        "drawingIssue": "concept",
+        "alt": "Bar-unit elevation",
+        "media": {}
+      },
+      {
+        "id": "bar-notes",
+        "kind": "elevation",
+        "stage": "detail",
+        "title": "Cabinet, shelf and lighting annotations",
+        "drawingIssue": "concept",
+        "alt": "Cabinet, shelf and lighting annotations",
+        "media": {}
       }
     ]
   },
   {
     "id": "project-05",
-    "slug": "project-title-05",
-    "title": "Project Title 05",
-    "type": "Contemporary Office",
-    "category": "WORKSPACE",
-    "year": "2026",
-    "descriptions": [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    ],
-    "tools": [
-      "autocad",
-      "sketchup",
-      "photoshop"
-    ],
-    "cover": "/images/project-05-cover.jpg",
-    "gallery": [
+    "title": "Bedroom Ceiling Design and Detailing",
+    "summary": "Reflected ceiling plan, lighting positions, section and profile detail.",
+    "group": "technical-documentation",
+    "presentation": "focused-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "ceiling-plan",
+    "deliverables": [
       {
-        "image": "/images/project-05-gallery-01.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "room-plan",
+        "kind": "plan",
+        "stage": "orientation",
+        "title": "Room key plan",
+        "drawingIssue": "concept",
+        "alt": "Room key plan",
+        "media": {}
       },
       {
-        "image": "/images/project-05-gallery-02.jpg",
-        "caption": "Lorem ipsum dolor sit amet."
+        "id": "ceiling-plan",
+        "kind": "reflected-ceiling-plan",
+        "stage": "documentation",
+        "title": "Reflected ceiling plan and lighting legend",
+        "drawingIssue": "concept",
+        "alt": "Reflected ceiling plan and lighting legend",
+        "media": {}
+      },
+      {
+        "id": "section-aa",
+        "kind": "section",
+        "stage": "documentation",
+        "title": "Ceiling section AA",
+        "drawingIssue": "concept",
+        "alt": "Ceiling section AA",
+        "media": {}
+      },
+      {
+        "id": "ceiling-profile",
+        "kind": "construction-detail",
+        "stage": "detail",
+        "title": "Ceiling profile detail",
+        "drawingIssue": "concept",
+        "alt": "Ceiling profile detail",
+        "media": {}
+      }
+    ]
+  },
+  {
+    "id": "salon-makeup-station",
+    "title": "Salon Makeup Station — Visualisation Study",
+    "summary": "An interior view showing makeup stations, illuminated mirrors and display niches.",
+    "group": "interior-visualisation",
+    "presentation": "visualisation-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "main-view",
+    "deliverables": [
+      {
+        "id": "main-view",
+        "kind": "render",
+        "stage": "visualisation",
+        "title": "Makeup station interior",
+        "alt": "Makeup station interior",
+        "media": {}
+      }
+    ]
+  },
+  {
+    "id": "bedroom-and-study",
+    "title": "Bedroom and Study — Visualisation Study",
+    "summary": "A bedroom visualisation showing a study desk and wall treatment.",
+    "group": "interior-visualisation",
+    "presentation": "visualisation-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "main-view",
+    "deliverables": [
+      {
+        "id": "main-view",
+        "kind": "render",
+        "stage": "visualisation",
+        "title": "Bedroom and study interior",
+        "alt": "Bedroom and study interior",
+        "media": {}
+      }
+    ]
+  },
+  {
+    "id": "living-and-dining",
+    "title": "Living and Dining — Visualisation Study",
+    "summary": "A combined living and dining interior visualisation.",
+    "group": "interior-visualisation",
+    "presentation": "visualisation-study",
+    "context": "studio",
+    "progress": {
+      "status": "executed",
+      "evidence": "owner-confirmed"
+    },
+    "coverDeliverableId": "main-view",
+    "deliverables": [
+      {
+        "id": "main-view",
+        "kind": "render",
+        "stage": "visualisation",
+        "title": "Living and dining interior",
+        "alt": "Living and dining interior",
+        "media": {}
       }
     ]
   }
