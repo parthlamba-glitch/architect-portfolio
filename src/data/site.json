@@ -1,19 +1,15 @@
 {
-  "portfolioTitle": "Design Portfolio",
-  "name": "",
-  "role": "",
-  "tagline": "Architectural working drawings, technical documentation and interior visualisation.",
+  "portfolioTitle": "Lakshay Jaggi · Interior Design Portfolio",
+  "name": "Lakshay Jaggi",
+  "role": "Interior Designer | Site Execution & Project Management",
+  "tagline": "Thoughtful spaces, technical precision and execution-driven design.",
   "universityOrStudio": "",
-  "bio": "",
+  "bio": "I am an interior designer with 2.5 years of professional experience, working across design development, technical documentation, site execution and project coordination.\n\nMy approach combines thoughtful spatial planning with practical design solutions, supported by detailed working drawings, material understanding and on-site execution. I believe successful design is not just about how a space looks, but also how effectively it is planned, detailed and brought to life.\n\nThis portfolio showcases selected work across interior design, technical drawings, detailing and 3D visualisation, reflecting my involvement in the process from design development to execution.",
   "portrait": "",
-  "email": "REPLACE_ME",
+  "email": "jaggilakshey@gmail.com",
   "phone": "REPLACE_ME",
   "location": "REPLACE_ME",
-  "social": {
-    "behance": "REPLACE_ME",
-    "linkedin": "REPLACE_ME",
-    "instagram": "REPLACE_ME"
-  },
+  "social": {},
   "interests": [],
   "education": [],
   "designSkills": [
@@ -39,7 +35,7 @@
     "worksTitle": "Selected Works",
     "worksSubtitle": "A selection of spaces shaped through material, light, and careful attention to detail.",
     "aboutTitle": "About",
-    "aboutSubtitle": "About the work in this portfolio.",
+    "aboutSubtitle": "",
     "educationTitle": "Education",
     "designSkillsTitle": "Portfolio focus",
     "experienceTitle": "Experience",
@@ -52,6 +48,7 @@
     "contactIntro": "I welcome thoughtful collaborations across interiors, architecture, and material exploration.",
     "socialLabel": "Find me online",
     "contactFormTitle": "Send an enquiry",
+    "emailContactHint": "This link opens your email app to start a message.",
     "nameLabel": "Name",
     "namePlaceholder": "Your name",
     "emailLabel": "Email",
@@ -68,8 +65,8 @@
     "aboutIntro": "The portfolio brings together technical documentation and independent interior visualisation studies."
   },
   "seo": {
-    "title": "Design Portfolio",
-    "description": "A portfolio of architectural working drawings, technical documentation and interior visualisation studies.",
+    "title": "Lakshay Jaggi | Interior Designer",
+    "description": "Lakshay Jaggi’s interior design portfolio featuring working drawings, technical detailing and 3D visualisation, with experience in site execution and project coordination.",
     "canonicalUrl": "REPLACE_ME"
   }
 }

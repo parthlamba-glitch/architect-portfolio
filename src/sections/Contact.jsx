@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { Container, Label, Reveal, Rule, SectionTitle } from '../components';
 
 const fieldStyle = 'mt-2 block min-h-11 w-full border border-stone bg-cream/40 px-3 py-2.5 text-base leading-relaxed text-primary placeholder:text-secondary focus:border-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson';
@@ -20,12 +20,14 @@ function Contact({ site }) {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const ui = site.ui || {};
+  const hasForm = isConfigured(site.formspreeEndpoint);
+  const emailOnly = !hasForm && isConfigured(site.email);
   const social = Object.entries(site.social || {}).filter(([, url]) => isConfigured(url));
   const contactDetails = [
     { key: 'email', value: site.email, href: `mailto:${site.email}` },
     { key: 'phone', value: site.phone, href: `tel:${site.phone}` },
     { key: 'location', value: site.location },
-  ].filter((item) => isConfigured(item.value));
+  ].filter((item) => isConfigured(item.value) && !(emailOnly && item.key === 'email'));
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -140,11 +142,27 @@ function Contact({ site }) {
             )}
           </Reveal>
 
-          <form onSubmit={handleSubmit} noValidate aria-labelledby="contact-form-title">
+          {emailOnly ? (
+            <Reveal className="min-w-0 border-t border-stone pt-5">
+              <h3 className="font-sans text-xl font-heading text-primary sm:text-2xl">
+                {ui.contactFormTitle}
+              </h3>
+              <a
+                href={`mailto:${site.email}`}
+                aria-describedby="email-contact-hint"
+                className="mt-3 inline-flex min-h-11 max-w-full items-center break-all border-b border-stone text-base font-heading text-crimson hover:border-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:text-lg"
+              >
+                {site.email}
+              </a>
+              <p id="email-contact-hint" className="mt-3 text-sm leading-relaxed text-secondary">
+                {ui.emailContactHint}
+              </p>
+            </Reveal>
+          ) : <form onSubmit={handleSubmit} noValidate aria-labelledby="contact-form-title">
             <h3 id="contact-form-title" className="font-sans text-xl font-heading text-primary sm:text-2xl">
               {ui.contactFormTitle}
             </h3>
-            {!isConfigured(site.formspreeEndpoint) && status.type !== 'configuration' && (
+            {!hasForm && status.type !== 'configuration' && (
               <p className="mt-3 text-sm leading-relaxed text-secondary">{ui.configurationMessage}</p>
             )}
             <div className="mt-5 space-y-5">
@@ -192,7 +210,7 @@ function Contact({ site }) {
               />
               <AnimatePresence mode="wait" initial={false}>
                 {status.message && (
-                  <motion.div
+                  <m.div
                     key={`${status.type}-${status.message}`}
                     initial={reduceMotion ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -204,7 +222,7 @@ function Contact({ site }) {
                     <p className={`text-sm leading-relaxed ${status.type === 'success' ? 'text-primary' : 'text-crimson'}`}>
                       {status.message}
                     </p>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
               <button
@@ -215,7 +233,7 @@ function Contact({ site }) {
                 {status.type === 'loading' ? ui.sendingLabel : ui.submitLabel}
               </button>
             </div>
-          </form>
+          </form>}
         </div>
         <Rule className="mt-10 sm:mt-14" />
       </Container>

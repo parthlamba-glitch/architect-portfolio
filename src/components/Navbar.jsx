@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import Container from './Container';
 import Rule from './Rule';
 
@@ -84,7 +84,7 @@ function Navbar({ site }) {
 
         <AnimatePresence initial={false}>
           {isMenuOpen && (
-            <motion.div
+            <m.div
               id="mobile-navigation"
               initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
@@ -122,7 +122,7 @@ function Navbar({ site }) {
               </div>
             )}
           </Container>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </nav>

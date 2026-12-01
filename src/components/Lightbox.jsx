@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import ImagePlaceholder from './ImagePlaceholder';
 
 function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
@@ -12,6 +12,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
   const touchStartX = useRef(null);
 
   const activeImage = images[activeIndex];
+  const hasMultipleImages = images.length > 1;
 
   useEffect(() => {
     openerRef.current = document.activeElement;
@@ -31,6 +32,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
     }
 
     setImageStatus('loading');
+    if (!hasMultipleImages) return;
     const nextImage = images[(activeIndex + 1) % images.length];
     const previousImage = images[(activeIndex - 1 + images.length) % images.length];
     [nextImage, previousImage].forEach((image) => {
@@ -39,7 +41,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
         preloadedImage.src = image.image;
       }
     });
-  }, [activeIndex, activeImage, images]);
+  }, [activeIndex, activeImage, images, hasMultipleImages]);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -48,13 +50,13 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
         return;
       }
 
-      if (event.key === 'ArrowRight') {
+      if (hasMultipleImages && event.key === 'ArrowRight') {
         event.preventDefault();
         setActiveIndex((index) => (index + 1) % images.length);
         return;
       }
 
-      if (event.key === 'ArrowLeft') {
+      if (hasMultipleImages && event.key === 'ArrowLeft') {
         event.preventDefault();
         setActiveIndex((index) => (index - 1 + images.length) % images.length);
         return;
@@ -82,7 +84,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [images.length, onClose]);
+  }, [hasMultipleImages, images.length, onClose]);
 
   if (!activeImage) {
     return null;
@@ -94,7 +96,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
 
   return (
     <AnimatePresence>
-    <motion.div
+    <m.div
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
@@ -110,6 +112,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
         }
       }}
       onTouchStart={(event) => {
+        if (!hasMultipleImages) return;
         const touch = event.touches?.[0] || event.changedTouches?.[0];
         touchStartX.current = touch?.clientX ?? null;
       }}
@@ -125,17 +128,17 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
         touchStartX.current = null;
       }}
     >
-      <motion.div
+      <m.div
         className="relative flex max-h-full w-full max-w-6xl flex-col items-center gap-4"
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
       >
-        <div className="flex w-full items-center justify-between text-cream">
-          <p className="text-sm font-heading">
+        <div className={`flex w-full items-center text-cream ${hasMultipleImages ? 'justify-between' : 'justify-end'}`}>
+          {hasMultipleImages && <p className="text-sm font-heading">
             {activeIndex + 1} / {images.length}
-          </p>
+          </p>}
           <button
             ref={closeButtonRef}
             type="button"
@@ -148,17 +151,20 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
         </div>
 
         <div className="flex min-h-0 w-full items-center justify-center gap-3 sm:gap-6">
-          <button
+          {hasMultipleImages && <button
             type="button"
             aria-label="Previous image"
             className="shrink-0 px-2 py-4 text-3xl text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-cream sm:text-4xl"
             onClick={showPrevious}
           >
             ‹
-          </button>
+          </button>}
           <figure className="min-w-0">
+            <p role="status" className="sr-only">
+              {imageStatus === 'loading' ? 'Loading image…' : imageStatus === 'error' ? 'Image unavailable.' : ''}
+            </p>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={`${activeIndex}-${activeImage.image}`}
                 initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -189,7 +195,7 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
                     />
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
             {activeImage.caption && (
               <figcaption className="mt-4 text-center text-sm font-light text-cream">
@@ -197,17 +203,17 @@ function Lightbox({ images, initialIndex = 0, onClose, projectTitle }) {
               </figcaption>
             )}
           </figure>
-          <button
+          {hasMultipleImages && <button
             type="button"
             aria-label="Next image"
             className="shrink-0 px-2 py-4 text-3xl text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-cream sm:text-4xl"
             onClick={showNext}
           >
             ›
-          </button>
+          </button>}
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
     </AnimatePresence>
   );
 }

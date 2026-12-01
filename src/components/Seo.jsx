@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { getPublicSiteUrls } from '../data/siteMetadata';
 
 function isConfigured(value) {
   return value && value !== 'REPLACE_ME';
@@ -30,8 +31,7 @@ function Seo({ site }) {
   useEffect(() => {
     const title = site.seo?.title || site.name;
     const description = site.seo?.description;
-    const siteUrl = isConfigured(site.siteUrl) ? site.siteUrl : null;
-    const socialImage = isConfigured(site.socialImage) ? site.socialImage : null;
+    const { canonicalUrl, socialImage } = getPublicSiteUrls(site);
 
     if (title) {
       document.title = title;
@@ -43,21 +43,21 @@ function Seo({ site }) {
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:site_name', site.portfolioTitle || site.name);
-    setMeta('property', 'og:url', siteUrl);
-    setMeta('property', 'og:image', socialImage);
+    setMeta('property', 'og:url', canonicalUrl?.href);
+    setMeta('property', 'og:image', socialImage?.href);
     setMeta('name', 'twitter:card', socialImage ? 'summary_large_image' : 'summary');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
-    setMeta('name', 'twitter:image', socialImage);
+    setMeta('name', 'twitter:image', socialImage?.href);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
-    if (siteUrl) {
+    if (canonicalUrl) {
       if (!canonical) {
         canonical = document.createElement('link');
         canonical.rel = 'canonical';
         document.head.appendChild(canonical);
       }
-      canonical.href = isConfigured(site.seo?.canonicalUrl) ? site.seo.canonicalUrl : siteUrl;
+      canonical.href = canonicalUrl.href;
     } else {
       canonical?.remove();
     }
@@ -73,7 +73,7 @@ function Seo({ site }) {
       person.image = site.portrait;
     }
     if (isConfigured(site.email)) person.email = `mailto:${site.email}`;
-    if (siteUrl) person.url = siteUrl;
+    if (canonicalUrl) person.url = canonicalUrl.href;
     person.sameAs = Object.values(site.social || {}).filter(isConfigured);
     if (!person.sameAs.length) delete person.sameAs;
     if (Array.isArray(site.education) && site.education.length) {

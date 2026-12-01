@@ -28,6 +28,7 @@ function About({ site }) {
     ? site.softwareSkills.filter(Boolean)
     : [];
   const ui = site.ui || {};
+  const bio = hasValue(site.bio) ? site.bio.trim().split(/\n\s*\n/) : [];
   const hasResume = hasValue(site.resumeUrl) && site.resumeUrl !== 'REPLACE_ME';
   const detailCount = [education, designSkills, experience, certifications, competitions, softwareSkills]
     .filter((entries) => entries.length > 0).length + Number(hasResume);
@@ -52,17 +53,11 @@ function About({ site }) {
                 className="rounded-[2rem]"
               />
             </ImageReveal>}
-            {hasValue(site.name) && (
-              <h2 className="mt-8 font-sans text-3xl font-heading leading-tight text-primary sm:text-4xl">
-                I am {site.name}
-              </h2>
-            )}
-            {hasValue(site.bio) && (
-              <p className="mt-5 text-base font-light leading-relaxed text-secondary">
-                {site.bio}
-              </p>
-            )}
-            {hasValue(ui.aboutIntro) && (
+            {bio.length > 0 ? (
+              <div className={`max-w-prose space-y-4 text-base leading-relaxed text-secondary sm:text-lg ${hasValue(site.portrait) ? 'mt-6' : ''}`}>
+                {bio.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              </div>
+            ) : hasValue(ui.aboutIntro) && (
               <p className="max-w-prose text-base leading-relaxed text-secondary sm:text-lg">{ui.aboutIntro}</p>
             )}
             {interests.length > 0 && (

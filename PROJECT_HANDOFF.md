@@ -640,10 +640,32 @@ The owner accepted the Phase 7 core implementation. The production build, Chromi
 - [ ] **Physical touch.** Use a real multi-touch phone or tablet that can reach the local fixture preview. Verify pinch zoom, touch dragging, a smooth transition from two fingers to one, and drawing boundaries. The managed browser reported zero touch points.
 - [ ] **Screen reader.** Use an actual screen reader with audible output or a speech transcript. Verify announcements for loading, page changes, zoom, fallback, and errors. Verify the dialog name, focus containment, closing, and restoration to the launch control. Chromium confirmed live-region updates and keyboard behaviour. Spoken output remains unverified.
 - [ ] **OS reduced motion.** Enable the operating system's reduced-motion preference and confirm the browser detects it. Check the portfolio entrances and drawing viewer. The simulated JavaScript preference passed, but there has been no OS-level test.
-- [ ] **Edge and Firefox.** Use working Microsoft Edge and Firefox sessions that can reach the local production build and isolated viewer fixtures. Check navigation, responsive layout, PDF rendering, keyboard behaviour, and modal interactions. Edge was unavailable through the managed browser interface, and the Firefox attempt did not establish a test session.
+- [x] **Automated Edge and Firefox checks.** The Playwright suite ran in Chromium, Firefox, and installed Microsoft Edge against the local production build and isolated viewer fixtures. Navigation, responsive layout, PDF rendering, keyboard behaviour, and modal interactions passed. Edge and Chromium passed synthetic touch; the Chromium-specific test was skipped in Firefox.
 
 ### Public media status and privacy gate
 
 A read-only recheck found eight project records, 25 deliverables with empty media, zero public assets apart from the repository marker, and 19 original illustrations. All 25 unavailable-media states must be preserved. No photographs, renders, or drawing previews have been approved for public use. Stock images, placeholders presented as real work, and original source files are excluded. Public media preparation is separate work after Phase 7.
 
 Before any derivative becomes public, review its visible title blocks and annotations, hidden PDF text, embedded metadata, attachments, and layers. Keep the 19 originals private and in place. Review applies to each proposed derivative before it is approved for publication.
+
+## 20. Phase 7 automated regression
+
+Run `npm run test:browsers` for browser setup and `npm test` for the production and isolated fixture suite. The final run recorded 53 passes, no failures and one intentional Firefox skip. The suite caught and verified fixes for project-number contrast, Selected Works link names, and repeated drawing landmark names. See `PHASE_7_AUTOMATED_TEST_REPORT.md` for measured bundle sizes, axe evidence and the exact scope. Physical Android gestures, spoken screen-reader announcements and OS-controlled reduced motion remain open. Phase 7 is not approved as complete.
+
+## 21. Phase 8.6 identity and media approval
+
+The owner marked Phase 7 complete and directed Phase 8 content preparation. The earlier Phase 7 status above records the state at that stage. Physical-device gestures, spoken screen-reader output and OS-level reduced motion were outside Phase 8.6 automated verification.
+
+The site now presents Lakshay Jaggi’s approved name, title, hero introduction, three-paragraph biography and public email. Contact opens the visitor’s email app. The configured form path is still supported by the component. No social links, qualifications or portrait were supplied. The initial HTML and runtime metadata identify the same portfolio.
+
+The eight projects and 25 deliverables remain in their approved order. All previews remain unavailable. The 11 private derivatives cover 24 deliverables and have no publication approvals. The ceiling sheet is blocked pending review of adjacent-room layout shown in the key plan. The wall-profile deliverable has no selected source. The exact staged files, fingerprints and individual statuses are recorded in `PHASE_8_FINAL_APPROVAL_LEDGER.md`. Review `PHASE_8_COMPLETION_REPORT.md` for the verification scope and results.
+
+After explicit approval of a particular export, use the approved file and neutral public path, preserve existing project data IDs and mapping order, and reuse each shared full-sheet image. Confirm alt text, captions and issue labels against approved facts. Rerun the production and privacy checks with the approved media in place before considering deployment.
+
+## 22. Phase 8.8 approved media integration
+
+The owner approved the ten candidate files listed in the final approval ledger. The local portfolio now displays seven technical PNG sheets and three independent renders across seven projects. Twenty of the 25 deliverables link to approved media. The project order, deliverable order, captions, drawing issues, anchors and professional identity were preserved.
+
+Shared technical sheets appear once inline under their main deliverable. Related entries retain their own drawing links and viewer controls. The existing lounge entry shows the first-floor lounge and formal lounge sheets in that order. The schema supports optional image dimensions and additional labelled previews. Existing records without these fields remain supported.
+
+The wall-profile deliverable and all four bedroom-ceiling deliverables remain unavailable. The ceiling key plan contains dimensioned adjacent-room context. The 19 original files and private gallery stay outside the production output. See `PHASE_8_FINAL_INTEGRATION_REPORT.md` for the production media allowlist, verification evidence and remaining deployment review.

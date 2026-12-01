@@ -33,7 +33,25 @@
             "image/avif",
             "image/svg+xml"
           ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "alt": {
+          "$ref": "#/$defs/text"
         }
+      },
+      "dependentRequired": {
+        "width": ["height"],
+        "height": ["width"]
       },
       "additionalProperties": false
     },
@@ -170,6 +188,23 @@
             },
             "sheet": {
               "$ref": "#/$defs/sheet"
+            },
+            "additionalPreviews": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/image",
+                "required": ["label", "alt"]
+              }
+            }
+          },
+          "dependentSchemas": {
+            "additionalPreviews": {
+              "properties": {
+                "preview": {
+                  "required": ["label"]
+                }
+              }
             }
           },
           "additionalProperties": false,

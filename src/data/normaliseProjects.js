@@ -34,18 +34,36 @@ function validateMedia(media, label, publicFiles) {
   requireValid(media && typeof media === 'object' && !Array.isArray(media), `${label}: invalid media`);
   requireValid(Object.keys(media).length === 0 || Object.hasOwn(media, 'preview'), `${label}: preview required for non-empty media`);
   for (const [role, asset] of Object.entries(media)) {
+    if (role === 'additionalPreviews') continue;
     requireValid(['preview', 'thumbnail', 'detail', 'sheet'].includes(role), `${label}: unknown media role ${role}`);
-    const src = asset?.src;
-    const mimeType = asset?.mimeType;
-    requireValid(typeof src === 'string' && pathPattern.test(src), `${label}: invalid ${role} path`);
-    const extension = src.split('.').at(-1);
-    requireValid(
-      Object.hasOwn(mediaExtensions, mimeType) && mediaExtensions[mimeType].includes(extension)
-        && (role === 'sheet') === (mimeType === 'application/pdf'),
-      `${label}: invalid ${role} media format`,
-    );
-    requireValid(!publicFiles || publicFiles.has(src), `${label}: missing ${role} file ${src}`);
+    validateAsset(asset, role, label, publicFiles);
   }
+  if (!Object.hasOwn(media, 'additionalPreviews')) return;
+
+  requireValid(Array.isArray(media.additionalPreviews) && media.additionalPreviews.length > 0
+    && hasText(media.preview.label), `${label}: multiple previews require a first-sheet label`);
+  const sources = new Set([media.preview.src]);
+  for (const asset of media.additionalPreviews) {
+    validateAsset(asset, 'additional preview', label, publicFiles);
+    requireValid(hasText(asset.label) && hasText(asset.alt) && !sources.has(asset.src),
+      `${label}: additional previews require a label, alt text and a distinct path`);
+    sources.add(asset.src);
+  }
+}
+
+function validateAsset(asset, role, label, publicFiles) {
+  const { src, mimeType, width, height } = asset ?? {};
+  requireValid(typeof src === 'string' && pathPattern.test(src), `${label}: invalid ${role} path`);
+  const extension = src.split('.').at(-1);
+  requireValid(
+    Object.hasOwn(mediaExtensions, mimeType) && mediaExtensions[mimeType].includes(extension)
+      && (role === 'sheet') === (mimeType === 'application/pdf'),
+    `${label}: invalid ${role} media format`,
+  );
+  requireValid((width === undefined && height === undefined)
+    || (role !== 'sheet' && Number.isInteger(width) && width > 0 && Number.isInteger(height) && height > 0),
+  `${label}: invalid ${role} dimensions`);
+  requireValid(!publicFiles || publicFiles.has(src), `${label}: missing ${role} file ${src}`);
 }
 
 export function normaliseProjects(records, publicFiles) {

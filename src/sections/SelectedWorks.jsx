@@ -30,7 +30,6 @@ function SelectedWorks({ site, projects }) {
                 <li key={project.id} className="min-w-0 border-t border-stone">
                   <a
                     href={`#project-${project.id}`}
-                    aria-label={`View ${project.title}`}
                     className="group grid h-full grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-2 px-1 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson sm:gap-x-3 sm:py-5"
                   >
                     <span aria-hidden="true" className={`pt-px text-sm font-heading tabular-nums ${categoryTone}`}>
@@ -55,9 +54,10 @@ function SelectedWorks({ site, projects }) {
                             src={project.cardCover ?? project.cover}
                             alt={project.coverAlt ?? `${project.title} — ${project.type}`}
                             aspectRatio="4 / 3"
+                            objectFit={project.coverDeliverableId ? 'contain' : 'cover'}
                             placeholderLabel="Project image"
                             unavailableLabel={project.coverDeliverableId ? 'Preview unavailable' : undefined}
-                            placeholderNumber={index + 1}
+                            placeholderNumber={project.coverDeliverableId ? undefined : index + 1}
                           />
                         </ImageReveal>
                       )}

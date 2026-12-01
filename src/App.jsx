@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import SelectedWorks from './sections/SelectedWorks';
@@ -12,6 +13,17 @@ import { Seo } from './components';
 const projects = normaliseProjects(projectRecords);
 
 function App() {
+  useLayoutEffect(() => {
+    // A fresh URL can contain a fragment before the client has rendered its target.
+    const fragment = window.location.hash.slice(1);
+    if (!fragment) return;
+    const target = document.getElementById(fragment);
+    if (target?.closest('main')) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }, []);
+
   return (
     <>
       <Seo site={site} />

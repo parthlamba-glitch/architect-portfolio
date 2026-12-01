@@ -18,8 +18,15 @@
         "stage": "orientation",
         "title": "Bedroom key plan",
         "drawingIssue": "working",
-        "alt": "Bedroom key plan",
-        "media": {}
+        "alt": "Bedroom key plan with corresponding bed-wall and TV-wall elevations on the same sheet.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/01-bedroom-sheet.png",
+            "mimeType": "image/png",
+            "width": 3509,
+            "height": 4963
+          }
+        }
       },
       {
         "id": "bedroom-elevations",
@@ -28,8 +35,15 @@
         "title": "Bedroom wall elevations",
         "drawingIssue": "working",
         "caption": "Paired elevations show the bed wall and the opposite TV and storage wall.",
-        "alt": "Bedroom wall elevations",
-        "media": {}
+        "alt": "Bedroom drawing sheet with a key plan and paired elevations of the bed wall and TV and storage wall.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/01-bedroom-sheet.png",
+            "mimeType": "image/png",
+            "width": 3509,
+            "height": 4963
+          }
+        }
       },
       {
         "id": "lounge-elevations",
@@ -37,8 +51,26 @@
         "stage": "documentation",
         "title": "Lounge elevations",
         "drawingIssue": "working",
-        "alt": "Lounge elevations",
-        "media": {}
+        "alt": "First-floor lounge drawing sheet with two wall elevations, a key plan and a moulding detail.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/01-lounge-first-floor.png",
+            "mimeType": "image/png",
+            "width": 3509,
+            "height": 4963,
+            "label": "First-floor lounge"
+          },
+          "additionalPreviews": [
+            {
+              "src": "/portfolio-media/drawings/01-lounge-formal.png",
+              "mimeType": "image/png",
+              "width": 3509,
+              "height": 4963,
+              "label": "Formal lounge",
+              "alt": "Formal lounge drawing sheet with three wall elevations and a key plan."
+            }
+          ]
+        }
       },
       {
         "id": "wall-profiles",
@@ -55,8 +87,15 @@
         "stage": "supporting",
         "title": "Dining room elevations",
         "drawingIssue": "working",
-        "alt": "Dining room elevations",
-        "media": {}
+        "alt": "Dining-room drawing sheet with two wall elevations, a dining key plan and moulding profiles.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/01-dining-sheet.png",
+            "mimeType": "image/png",
+            "width": 3509,
+            "height": 4963
+          }
+        }
       }
     ]
   },
@@ -79,8 +118,15 @@
         "stage": "orientation",
         "title": "Overall bedroom elevation",
         "drawingIssue": "working",
-        "alt": "Overall bedroom elevation",
-        "media": {}
+        "alt": "Bedroom furniture sheet with an overall elevation and technical views of the bed, bedside table and ottoman.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/02-bedroom-furniture-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "bed-plan",
@@ -88,8 +134,15 @@
         "stage": "documentation",
         "title": "Bed plan",
         "drawingIssue": "working",
-        "alt": "Bed plan",
-        "media": {}
+        "alt": "Full furniture sheet showing the bed plan with lift direction and a rounded-corner detail.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/02-bedroom-furniture-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "bed-elevations",
@@ -97,8 +150,15 @@
         "stage": "documentation",
         "title": "Bed front and side elevations",
         "drawingIssue": "working",
-        "alt": "Bed front and side elevations",
-        "media": {}
+        "alt": "Full furniture sheet showing the front and side elevations of the bed.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/02-bedroom-furniture-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "bed-corner",
@@ -106,8 +166,15 @@
         "stage": "detail",
         "title": "Bed corner detail",
         "drawingIssue": "working",
-        "alt": "Bed corner detail",
-        "media": {}
+        "alt": "Full furniture sheet with an enlarged bed-corner detail and dimensions.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/02-bedroom-furniture-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "bedside-table",
@@ -115,8 +182,15 @@
         "stage": "documentation",
         "title": "Bedside table views",
         "drawingIssue": "working",
-        "alt": "Bedside table views",
-        "media": {}
+        "alt": "Full furniture sheet showing the bedside table top, front and side views.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/02-bedroom-furniture-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "ottoman",
@@ -124,8 +198,15 @@
         "stage": "documentation",
         "title": "Ottoman views",
         "drawingIssue": "working",
-        "alt": "Ottoman views",
-        "media": {}
+        "alt": "Full furniture sheet showing the ottoman top, front and side views.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/02-bedroom-furniture-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       }
     ]
   },
@@ -148,8 +229,15 @@
         "stage": "orientation",
         "title": "Bathroom layout and elevation orientation",
         "drawingIssue": "concept",
-        "alt": "Bathroom layout and elevation orientation",
-        "media": {}
+        "alt": "Full bathroom sheet showing the layout and the orientation of elevations A to D.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/03-bathroom-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "tile-setting-out",
@@ -158,8 +246,15 @@
         "title": "Floor tile setting-out",
         "drawingIssue": "concept",
         "caption": "The setting-out drawing locates the tile layout within the bathroom plan.",
-        "alt": "Floor tile setting-out",
-        "media": {}
+        "alt": "Bathroom documentation sheet with a floor tile setting-out plan, elevations and a tile schedule.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/03-bathroom-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "bathroom-elevations",
@@ -167,8 +262,15 @@
         "stage": "documentation",
         "title": "Bathroom elevations A–D",
         "drawingIssue": "concept",
-        "alt": "Bathroom elevations A–D",
-        "media": {}
+        "alt": "Full bathroom sheet showing elevations A to D and their tile patterns.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/03-bathroom-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "niche-section",
@@ -176,8 +278,15 @@
         "stage": "detail",
         "title": "Niche section",
         "drawingIssue": "concept",
-        "alt": "Niche section",
-        "media": {}
+        "alt": "Full bathroom sheet with a section detail through the tiled niche.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/03-bathroom-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       }
     ]
   },
@@ -200,8 +309,15 @@
         "stage": "orientation",
         "title": "Bar-unit plan",
         "drawingIssue": "concept",
-        "alt": "Bar-unit plan",
-        "media": {}
+        "alt": "Bar joinery sheet showing a plan of the cabinet above its elevation.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/04-residential-bar-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "bar-elevation",
@@ -209,8 +325,15 @@
         "stage": "documentation",
         "title": "Bar-unit elevation",
         "drawingIssue": "concept",
-        "alt": "Bar-unit elevation",
-        "media": {}
+        "alt": "Dimensioned bar joinery sheet with an arched central opening, side cabinets and shelves.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/04-residential-bar-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       },
       {
         "id": "bar-notes",
@@ -218,8 +341,15 @@
         "stage": "detail",
         "title": "Cabinet, shelf and lighting annotations",
         "drawingIssue": "concept",
-        "alt": "Cabinet, shelf and lighting annotations",
-        "media": {}
+        "alt": "Bar joinery sheet showing annotations for the cabinetry, shelves and integrated lighting.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/drawings/04-residential-bar-sheet.png",
+            "mimeType": "image/png",
+            "width": 4963,
+            "height": 3509
+          }
+        }
       }
     ]
   },
@@ -292,8 +422,15 @@
         "kind": "render",
         "stage": "visualisation",
         "title": "Makeup station interior",
-        "alt": "Makeup station interior",
-        "media": {}
+        "alt": "Salon visualisation with illuminated arch mirrors, pink chairs and product display niches.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/visualisations/06-salon-makeup-station.png",
+            "mimeType": "image/png",
+            "width": 1448,
+            "height": 1086
+          }
+        }
       }
     ]
   },
@@ -315,8 +452,15 @@
         "kind": "render",
         "stage": "visualisation",
         "title": "Bedroom and study interior",
-        "alt": "Bedroom and study interior",
-        "media": {}
+        "alt": "Bedroom visualisation with a panelled bed wall and a built-in study desk.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/visualisations/07-bedroom-and-study.png",
+            "mimeType": "image/png",
+            "width": 1492,
+            "height": 1054
+          }
+        }
       }
     ]
   },
@@ -338,8 +482,15 @@
         "kind": "render",
         "stage": "visualisation",
         "title": "Living and dining interior",
-        "alt": "Living and dining interior",
-        "media": {}
+        "alt": "Living and dining visualisation with a sofa and dining table against curved wall panelling.",
+        "media": {
+          "preview": {
+            "src": "/portfolio-media/visualisations/08-living-and-dining.png",
+            "mimeType": "image/png",
+            "width": 1706,
+            "height": 921
+          }
+        }
       }
     ]
   }

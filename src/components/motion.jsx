@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 
 const easeOut = [0.22, 1, 0.36, 1];
 
@@ -30,7 +30,7 @@ export function Reveal({
   ...props
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const MotionTag = motion[as] || motion.div;
+  const MotionTag = m[as] || m.div;
 
   return (
     <MotionTag
@@ -55,7 +55,7 @@ export function StaggerContainer({ children, className = '', amount = 0.2 }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={shouldReduceMotion ? false : 'hidden'}
       whileInView={shouldReduceMotion ? undefined : 'visible'}
@@ -63,7 +63,7 @@ export function StaggerContainer({ children, className = '', amount = 0.2 }) {
       variants={staggerVariants}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -79,7 +79,7 @@ export function ImageReveal({ children, className = '', amount = 0.2 }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={shouldReduceMotion ? false : 'hidden'}
       whileInView={shouldReduceMotion ? undefined : 'visible'}
@@ -91,7 +91,7 @@ export function ImageReveal({ children, className = '', amount = 0.2 }) {
       }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

@@ -33,7 +33,7 @@ function ImageWithLoader({
           loading={priority ? 'eager' : 'lazy'}
           fetchpriority={priority ? 'high' : 'auto'}
           decoding="async"
-          className={`h-full w-full transition-opacity duration-300 ${
+          className={`h-full w-full motion-safe:transition-opacity motion-safe:duration-300 ${
             isReady ? 'opacity-100' : 'opacity-0'
           }`}
           style={{ objectFit }}
